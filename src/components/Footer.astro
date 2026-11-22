@@ -1,5 +1,6 @@
 ---
 import { NAV, SITE, SOCIALS } from '@/config/site';
+import { url } from '@/lib/utils';
 import { useI18n } from '@/i18n';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
@@ -8,47 +9,65 @@ const year = new Date().getFullYear();
 const { t, href } = useI18n(Astro.url);
 ---
 
-<footer class="mt-20 border-t border-line">
-  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+<footer class="relative mt-24">
+  <div class="hairline" aria-hidden="true"></div>
+  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
     <div>
-      <Logo class="text-lg" />
-      <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+      <Logo class="text-xl" />
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
         {t.site.footer(SITE.name, SITE.school)}
+      </p>
+      <p class="mt-4 inline-flex items-center gap-2 font-mono text-xs text-subtle">
+        <Icon name="map" size={14} class="text-accent" />
+        {SITE.location}
       </p>
     </div>
 
-    <div>
-      <p class="eyebrow mb-3">{t.nav.navigate}</p>
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-        {NAV.map((n) => <li><a class="text-muted hover:text-fg" href={href(n.href)}>{t.nav[n.key]}</a></li>)}
-        <li><a class="text-muted hover:text-fg" href={href('/tags')}>{t.nav.tags}</a></li>
+    <nav aria-label={t.nav.navigate}>
+      <p class="eyebrow mb-4">{t.nav.navigate}</p>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+        {NAV.map((n) => <li><a class="text-muted transition-colors hover:text-fg" href={href(n.href)}>{t.nav[n.key]}</a></li>)}
+        <li><a class="text-muted transition-colors hover:text-fg" href={href('/tags')}>{t.nav.tags}</a></li>
       </ul>
-    </div>
+    </nav>
 
     <div>
-      <p class="eyebrow mb-3">{t.nav.elsewhere}</p>
-      <ul class="space-y-2 text-sm">
+      <p class="eyebrow mb-4">{t.nav.elsewhere}</p>
+      <ul class="space-y-2.5 text-sm">
         {
           SOCIALS.map((s) => (
             <li>
-              <a class="inline-flex items-center gap-2 text-muted hover:text-fg" href={s.href} rel="me noopener" target="_blank">
-                <Icon name={s.icon} size={16} />
+              <a class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg" href={s.href} rel="me noopener" target="_blank">
+                <Icon name={s.icon} size={16} class="text-subtle transition-colors group-hover:text-accent" />
                 {s.label}
               </a>
             </li>
           ))
         }
         <li>
-          <a class="inline-flex items-center gap-2 text-muted hover:text-fg" href={href('/contact')}>
-            <Icon name="mail" size={16} /> {t.nav.contact}
+          <a class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg" href={href('/contact')}>
+            <Icon name="mail" size={16} class="text-subtle transition-colors group-hover:text-accent" />
+            {t.nav.contact}
+          </a>
+        </li>
+        <li>
+          <a class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg" href={url('/rss.xml')}>
+            <Icon name="rss" size={16} class="text-subtle transition-colors group-hover:text-accent" />
+            RSS
           </a>
         </li>
       </ul>
     </div>
   </div>
-  <div class="border-t border-line">
-    <div class="container-page flex flex-col gap-2 py-5 font-mono text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
+
+  <div class="border-t border-line/70">
+    <div class="container-page flex flex-col gap-3 py-5 font-mono text-xs text-subtle sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} {SITE.name} — {SITE.handle}</p>
+      <p class="hidden md:block">{t.nav.builtWith}</p>
+      <a href="#main" class="group inline-flex items-center gap-1.5 self-start transition-colors hover:text-fg sm:self-auto">
+        {t.nav.backToTop}
+        <Icon name="arrow-up" size={13} class="transition-transform group-hover:-translate-y-0.5" />
+      </a>
     </div>
   </div>
 </footer>

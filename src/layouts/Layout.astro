@@ -45,3 +45,21 @@ const { locale, t } = useI18n(Astro.url);
     <Footer />
   </body>
 </html>
+
+<script>
+  // Card spotlight: feeds the pointer position to `.card-link` (see global.css).
+  // CSSOM updates are allowed by the CSP, unlike inline style attributes.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = (e.target as Element | null)?.closest?.<HTMLElement>('.card-link');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      },
+      { passive: true },
+    );
+  }
+</script>

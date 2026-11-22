@@ -14,7 +14,7 @@ const { locale, t } = useI18n(Astro.url);
 const expired = expires !== undefined && expires.valueOf() < Date.now();
 ---
 
-<article class="card flex h-full flex-col p-5">
+<article class="card flex h-full flex-col p-5 hover:border-line-strong">
   <div class="flex items-start justify-between gap-3">
     <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent">
       <Icon name={kind === 'certification' ? 'award' : 'book'} size={17} />

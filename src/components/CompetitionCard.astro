@@ -20,13 +20,24 @@ const { stage, pending, medal } = currentResult(entry);
 const { locale, t, href } = useI18n(Astro.url);
 ---
 
-<article class="card-link relative flex h-full flex-col p-5 sm:p-6">
+<article class:list={['flex h-full flex-col p-5 sm:p-6', link ? 'card-link group' : 'card relative']}>
+  {
+    medal !== 'none' && (
+      <div
+        class:list={[
+          'pointer-events-none absolute -top-px right-6 left-6 h-px',
+          medal === 'gold' ? 'bg-linear-to-r from-transparent via-gold/60 to-transparent' : medal === 'silver' ? 'bg-linear-to-r from-transparent via-silver/50 to-transparent' : 'bg-linear-to-r from-transparent via-bronze/50 to-transparent',
+        ]}
+        aria-hidden="true"
+      />
+    )
+  }
   <div class="flex items-start gap-4">
     <Medal medal={medal} rank={stage?.rank} />
     <div class="min-w-0 flex-1">
       <p class="font-mono text-[0.72rem] text-subtle">{date ? formatMonth(date, locale) : year}{format && ` · ${format}`}</p>
       <h3 class="mt-1 text-lg leading-snug font-semibold text-fg">
-        {link ? <a href={href(`/ctf/${entry.id}`)} class="after:absolute after:inset-0 after:content-['']">{name}</a> : name}
+        {link ? <a href={href(`/ctf/${entry.id}`)} class="transition-colors group-hover:text-accent after:absolute after:inset-0 after:z-[1] after:content-['']">{name}</a> : name}
       </h3>
       {
         stage?.rank && (
@@ -66,13 +77,20 @@ const { locale, t, href } = useI18n(Astro.url);
 
   {
     (detailed || stages.length > 1) && (
-      <ol class="mt-5 space-y-2 border-t border-line pt-4">
-        {stages.map((s) => (
-          <li class="flex flex-wrap items-center justify-between gap-2 text-sm">
-            <span class="flex items-center gap-2 text-muted">
-              <Icon name={s.status === 'completed' ? 'check' : 'hourglass'} size={14} class={s.status === 'completed' ? 'text-accent' : 'text-subtle'} />
-              {s.name}
+      <ol class="mt-5 border-t border-line pt-4">
+        {stages.map((s, i) => (
+          <li class="relative flex flex-wrap items-center justify-between gap-2 py-1.5 pl-7 text-sm">
+            {i < stages.length - 1 && <span class="absolute top-[1.35rem] bottom-[-0.55rem] left-[0.6rem] w-px bg-line-strong" aria-hidden="true" />}
+            <span
+              class:list={[
+                'absolute top-1/2 left-0 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border',
+                s.status === 'completed' ? 'border-accent/40 bg-accent/10 text-accent' : 'border-line-strong bg-surface-2 text-subtle',
+              ]}
+              aria-hidden="true"
+            >
+              <Icon name={s.status === 'completed' ? 'check' : 'hourglass'} size={11} />
             </span>
+            <span class="text-muted">{s.name}</span>
             {s.status === 'completed' && s.rank ? (
               <span class:list={['font-mono text-xs', medalFor(s.rank) === 'gold' ? 'text-gold' : medalFor(s.rank) === 'silver' ? 'text-silver' : medalFor(s.rank) === 'bronze' ? 'text-bronze' : 'text-fg']}>
                 {t.ctf.place(s.rank)}

@@ -9,35 +9,66 @@ interface Props {
   highlight?: boolean;
 }
 const { entry, highlight = false } = Astro.props;
-const { title, summary, status, stack, tags, draft } = entry.data;
+const { title, summary, status, stack, tags, draft, repo, demo } = entry.data;
 const { t, href } = useI18n(Astro.url);
+const chips = (stack.length ? stack : tags).slice(0, highlight ? 8 : 5);
 ---
 
 <article
   class:list={[
-    'card-link group relative flex h-full flex-col p-6',
-    highlight && 'md:p-8',
+    'card-link group flex h-full flex-col overflow-hidden p-6',
+    highlight && 'md:grid md:grid-cols-[1.3fr_1fr] md:gap-10 md:p-8',
   ]}
 >
-  <div class="flex items-center justify-between gap-3">
-    <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent">
-      <Icon name="folder" size={17} />
-    </span>
-    <div class="flex items-center gap-2">
-      {draft && <span class="rounded bg-warn/15 px-1.5 font-mono text-[0.7rem] text-warn">{t.common.draft}</span>}
-      <StatusBadge status={status} />
+  {
+    highlight && (
+      <div class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 md:block" aria-hidden="true">
+        <div class="grid-backdrop absolute inset-0 opacity-30 [mask-image:linear-gradient(to_left,#000,transparent)]" />
+        <div class="absolute top-1/2 right-10 h-48 w-48 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
+      </div>
+    )
+  }
+
+  <div class="flex flex-col">
+    <div class="flex items-center justify-between gap-3">
+      <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent transition-colors group-hover:border-accent/30">
+        <Icon name={highlight ? 'layers' : 'folder'} size={17} />
+      </span>
+      <div class="flex items-center gap-2">
+        {draft && <span class="rounded bg-warn/15 px-1.5 font-mono text-[0.7rem] text-warn">{t.common.draft}</span>}
+        <StatusBadge status={status} />
+      </div>
     </div>
+    <h3 class:list={['mt-5 font-semibold tracking-tight text-balance text-fg', highlight ? 'text-xl sm:text-2xl' : 'text-lg']}>
+      <a href={href(`/projects/${entry.id}`)} class="after:absolute after:inset-0 after:content-['']">{title}</a>
+    </h3>
+    <p class:list={['mt-2 leading-relaxed text-pretty text-muted', highlight ? 'text-[0.95rem] sm:text-base' : 'text-sm']}>{summary}</p>
   </div>
-  <h3 class:list={['mt-5 font-semibold tracking-tight text-fg', highlight ? 'text-xl sm:text-2xl' : 'text-lg']}>
-    <a href={href(`/projects/${entry.id}`)} class="after:absolute after:inset-0 after:content-['']">{title}</a>
-  </h3>
-  <p class:list={['mt-2 leading-relaxed text-muted', highlight ? 'text-[0.95rem] sm:text-base' : 'text-sm']}>{summary}</p>
-  <div class="mt-auto pt-5">
-    <div class="flex flex-wrap gap-1.5">
-      {(stack.length ? stack : tags).slice(0, highlight ? 8 : 5).map((s) => <span class="chip">{s}</span>)}
+
+  <div class:list={['mt-auto pt-5', highlight && 'md:mt-0 md:flex md:flex-col md:justify-end md:pt-0']}>
+    <ul class="flex flex-wrap gap-1.5">
+      {chips.map((s) => <li class="chip">{s}</li>)}
+    </ul>
+    <div class="mt-5 flex items-center justify-between gap-3 text-sm">
+      <span class="inline-flex items-center gap-1.5 text-muted transition-colors group-hover:text-fg">
+        {t.common.readMore} <Icon name="arrow" size={15} class="transition-transform group-hover:translate-x-0.5" />
+      </span>
+      {
+        (repo || demo) && (
+          <span class="relative z-10 flex items-center gap-1">
+            {repo && (
+              <a href={repo} target="_blank" rel="noopener" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-subtle hover:bg-surface-2 hover:text-fg" aria-label={t.projects.source} title={t.projects.source}>
+                <Icon name="github" size={16} />
+              </a>
+            )}
+            {demo && (
+              <a href={demo} target="_blank" rel="noopener" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-subtle hover:bg-surface-2 hover:text-fg" aria-label={t.projects.demo} title={t.projects.demo}>
+                <Icon name="external" size={16} />
+              </a>
+            )}
+          </span>
+        )
+      }
     </div>
-    <span class="mt-5 inline-flex items-center gap-1.5 text-sm text-muted group-hover:text-fg">
-      {t.common.readMore} <Icon name="arrow" size={15} class="transition-transform group-hover:translate-x-0.5" />
-    </span>
   </div>
 </article>

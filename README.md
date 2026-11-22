@@ -77,7 +77,7 @@ Tout est dans **`src/config/site.ts`** :
 | GitHub, LinkedIn, email, CTFtime, TryHackMe, HackTheBox, Root-Me | `links` (mettre `null` pour masquer) |
 | CV | `CV` (voir ci-dessous) |
 | Menu | `NAV` |
-| Compétences | `SKILLS` |
+| Compétences (groupe, icône, éléments) | `SKILLS` |
 | Centres d'intérêt (terminal du hero) | `INTERESTS` |
 
 Un lien à `null` n'est **jamais affiché**, donc aucun lien mort ou inventé.
@@ -122,7 +122,7 @@ Le rendu gère : blocs de code avec coloration syntaxique, nom du langage et bou
 
 **Source (`ctf`)** : nom de la compétition ou de la plateforme (`picoCTF 2026`, `Hack The Box`, `Hackropole (FCSC)`…). Le site regroupe les write-ups par source, sans l'année ni la parenthèse (`picoCTF 2019/2024/2026` → **picoCTF**), avec une page `/writeups/source/<source>/` et un filtre en deux groupes :
 
-- **Competitions** : sources liées à une fiche de `src/content/ctf/` (champ `competition`) ou listées dans `COMPETITION_EVENTS` (`src/lib/content.ts`) ;
+- **Competitions** : sources liées à une fiche de `src/content/ctf/` (champ `competition`) ou listées dans `COMPETITION_EVENTS` (`src/config/site.ts`) ;
 - **Platforms** : tout le reste (plateformes d'entraînement).
 
 `difficulty` est optionnelle : ne la renseignez que si le challenge en a une officielle. `lang: fr` indique que l'article est en français.
@@ -142,6 +142,12 @@ cp content-templates/ctf.md src/content/ctf/nom-du-ctf-2026.md
 ```
 
 Les résultats sont décrits par **étapes** (`stages`). La dernière étape terminée avec un classement est présentée comme « le résultat ». Les étapes non terminées sont **toujours** affichées comme en attente, donc un résultat de qualification ne peut pas apparaître comme un résultat final.
+
+La page d'accueil affiche les 4 compétitions les plus récentes ; `featured: true` en épingle une en tête. Les chiffres du hero (compétitions, podiums, write-ups, certifications) sont calculés au build à partir des collections : rien à mettre à jour à la main.
+
+Champs optionnels de mise en valeur (voir `content-templates/ctf.md`) : `honor` (titre obtenu, ex. « National Champions ») donne à la compétition une présentation « spotlight » en tête de la page CTF, sur sa propre page et, si elle est aussi `featured`, juste sous le hero de l'accueil ; `disciplines` décrit les épreuves du format ; `seo` remplace le `<title>` et la meta description de sa page. Ces champs se traduisent dans `src/content/translations/fr/ctf/` (les `disciplines` dans le même ordre que l'original).
+
+Une source de write-ups qui est une compétition sans fiche dans `src/content/ctf/` se déclare dans `COMPETITION_EVENTS` (`src/config/site.ts`).
 
 Pour la faire apparaître dans **Achievements**, ajoutez un fichier dans `src/content/achievements/` avec `competition: nom-du-ctf-2026`. Classement, équipe, pseudo et étapes sont lus depuis la fiche CTF (une seule source de vérité).
 

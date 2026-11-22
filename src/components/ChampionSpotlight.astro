@@ -1,0 +1,120 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { medalFor } from '@/lib/content';
+import { formatNumber } from '@/lib/utils';
+import { useI18n } from '@/i18n';
+import Medal from './Medal.astro';
+import Icon from './Icon.astro';
+
+/**
+ * Spotlight presentation for a competition that earned a title (`honor` in
+ * its src/content/ctf entry). Everything shown comes from that entry: ranked
+ * stages, team, handle, location, year. Used on the home page, the CTF page
+ * and the competition's own page.
+ */
+interface Props {
+  entry: CollectionEntry<'ctf'>;
+  /** Link to the competition page (off on the competition page itself) */
+  link?: boolean;
+  /** Heading level of the title — h2 in a page section, h2 under the page's h1 too */
+  as?: 'h2' | 'h3';
+}
+const { entry, link = true, as: Heading = 'h2' } = Astro.props;
+const { name, honor, team, handle, location, year, stages, organizer, url: officialUrl } = entry.data;
+const { locale, t, href } = useI18n(Astro.url);
+
+const ranked = stages.filter((s) => s.status === 'completed' && s.rank);
+const allFirst = ranked.length > 0 && ranked.every((s) => s.rank === 1);
+const shortName = name.split(' — ')[0];
+const facts = [
+  { label: t.ctf.team, value: team },
+  handle && { label: t.ctf.player, value: handle },
+  location && { label: t.ctf.location, value: location },
+  { label: t.ctf.year, value: String(year) },
+].filter(Boolean) as { label: string; value: string }[];
+---
+
+<article
+  class:list={[
+    '@container relative isolate overflow-hidden rounded-2xl border bg-surface/90',
+    allFirst ? 'border-gold/25' : 'border-line-strong',
+  ]}
+  aria-labelledby={`spotlight-${entry.id}`}
+>
+  <!-- Decoration: gold hairline, soft glows, grid -->
+  <div class="pointer-events-none absolute inset-x-10 top-0 -z-10 h-px bg-linear-to-r from-transparent via-gold/70 to-transparent" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -top-40 left-1/4 -z-10 h-80 w-[36rem] rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-24 -bottom-32 -z-10 h-72 w-72 rounded-full bg-accent/[0.06] blur-3xl" aria-hidden="true"></div>
+  <div class="grid-backdrop pointer-events-none absolute inset-0 -z-10 opacity-20" aria-hidden="true"></div>
+
+  <div class="grid gap-10 p-6 sm:p-10 @3xl:grid-cols-[1.25fr_1fr] @3xl:items-center @3xl:gap-14">
+    <div>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-wider text-gold uppercase">
+        <Icon name="trophy" size={15} />
+        <span>{shortName}</span>
+        {organizer && <span class="text-subtle normal-case">· {organizer}</span>}
+      </p>
+
+      <Heading id={`spotlight-${entry.id}`} class="mt-5">
+        {honor && <span class="text-gradient-gold block text-4xl leading-[1.05] font-bold tracking-tight text-balance uppercase @lg:text-6xl">{honor}</span>}
+        <span class="mt-3 block text-base font-medium text-muted sm:text-lg">{name}</span>
+      </Heading>
+
+      <dl class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line @md:grid-cols-4">
+        {
+          facts.map((f) => (
+            <div class="flex flex-col bg-surface px-4 py-3">
+              <dt class="order-2 mt-0.5 font-mono text-[0.68rem] text-subtle uppercase">{f.label}</dt>
+              <dd class="order-1 font-mono text-sm font-semibold break-words text-fg">{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="mt-5 inline-flex items-center gap-2 text-sm text-muted">
+        <Icon name="users" size={15} class="text-subtle" />
+        {t.ctf.teamResult}
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <ol class="flex flex-col gap-3">
+        {
+          ranked.map((s) => (
+            <li class="flex items-center gap-4 rounded-xl border border-gold/20 bg-bg/50 px-4 py-4 sm:px-5">
+              <Medal medal={medalFor(s.rank)} rank={s.rank} />
+              <div class="min-w-0 flex-1">
+                <p class:list={['font-semibold', s.rank === 1 ? 'text-gold' : 'text-fg']}>{t.ctf.place(s.rank!)}</p>
+                <p class="text-sm text-muted">{s.name}</p>
+              </div>
+              {s.score !== undefined && (
+                <p class="text-right font-mono text-sm text-fg tabular-nums">
+                  {formatNumber(s.score, locale)}
+                  <span class="block text-[0.68rem] text-subtle">{t.ctf.pts}</span>
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-2 flex flex-wrap items-center gap-3">
+        {
+          link && (
+            <a href={href(`/ctf/${entry.id}`)} class="btn-ghost group border-gold/30 hover:border-gold/60">
+              {t.ctf.viewCompetition}
+              <Icon name="arrow" size={15} class="transition-transform group-hover:translate-x-0.5" />
+            </a>
+          )
+        }
+        {
+          officialUrl && (
+            <a href={officialUrl} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-1 text-sm text-muted transition-colors hover:text-fg">
+              {t.ctf.officialSite}
+              <Icon name="external" size={14} />
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</article>

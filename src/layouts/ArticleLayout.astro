@@ -14,14 +14,25 @@ interface Props {
   tags?: string[];
   /** Language of the article body (the UI stays in English) */
   lang?: 'en' | 'fr';
+  /** Complete <title> overriding "<title> · 3ch0" */
+  seoTitle?: string;
+  /** Meta description, when it should differ from the visible lead */
+  metaDescription?: string;
 }
 
-const { title, description, headings = [], back, publishedTime, tags, lang = 'en' } = Astro.props;
+const { title, description, headings = [], back, publishedTime, tags, lang = 'en', seoTitle, metaDescription } = Astro.props;
 const { t, href } = useI18n(Astro.url);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-<Layout title={title} description={description} type="article" publishedTime={publishedTime} tags={tags}>
+<Layout
+  title={seoTitle ?? title}
+  absoluteTitle={seoTitle !== undefined}
+  description={metaDescription ?? description}
+  type="article"
+  publishedTime={publishedTime}
+  tags={tags}
+>
   <div class="container-page pt-10 sm:pt-14">
     <a href={href(back.href)} class="group inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-fg">
       <Icon name="arrow-left" size={14} class="transition-transform group-hover:-translate-x-0.5" />

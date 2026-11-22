@@ -15,20 +15,22 @@ const searchText = [title, category, ctf, summary ?? '', ...tags].join(' ').toLo
 ---
 
 <article
-  class="card-link group relative flex h-full flex-col p-5"
+  class="card-link group flex h-full flex-col p-5"
   data-writeup
   data-category={category}
   data-search={searchText}
 >
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[0.72rem] text-subtle">
-    <span class="text-accent">{category}</span>
+    <span class="inline-flex items-center gap-1.5 text-accent">
+      <span class="h-1.5 w-1.5 rounded-full bg-accent/80" aria-hidden="true"></span>{category}
+    </span>
     <span aria-hidden="true">·</span>
     <time datetime={isoDate(date)}>{formatDate(date, locale)}</time>
     {lang !== locale && <span class="rounded border border-line px-1 uppercase" title={t.writeups.inFrench}>{lang}</span>}
     {draft && <span class="rounded bg-warn/15 px-1.5 text-warn">{t.common.draft}</span>}
   </div>
   <h3 class="mt-2.5 text-base leading-snug font-semibold text-fg sm:text-[1.05rem]">
-    <a href={href(`/writeups/${entry.id}`)} class="after:absolute after:inset-0 after:content-['']">{title}</a>
+    <a href={href(`/writeups/${entry.id}`)} class="transition-colors group-hover:text-accent after:absolute after:inset-0 after:content-['']">{title}</a>
   </h3>
   {!compact && summary && <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{summary}</p>}
   <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">

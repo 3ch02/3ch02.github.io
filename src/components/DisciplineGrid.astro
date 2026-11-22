@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { useI18n } from '@/i18n';
+import Icon, { type IconName } from './Icon.astro';
+
+/** The tracks of a competition's format (`disciplines` in a src/content/ctf entry). */
+interface Props {
+  disciplines: CollectionEntry<'ctf'>['data']['disciplines'];
+}
+const { disciplines } = Astro.props;
+const { t } = useI18n(Astro.url);
+---
+
+{
+  disciplines.length > 0 && (
+    <section class="mt-14" aria-labelledby="disciplines-title">
+      <p class="eyebrow">{t.ctf.disciplinesEyebrow}</p>
+      <h2 id="disciplines-title" class="section-title mt-2">{t.ctf.disciplinesTitle(disciplines.length)}</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {disciplines.map((d, i) => (
+          <article class="card-link flex flex-col p-6">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent">
+                <Icon name={(d.icon ?? 'flag') as IconName} size={18} />
+              </span>
+              <span class="font-mono text-xs text-subtle">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-fg">{d.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{d.summary}</p>
+            {d.tasks.length > 0 && (
+              <>
+                <p class="mt-5 font-mono text-[0.68rem] text-subtle uppercase">{t.ctf.whatItTook}</p>
+                <ul class="mt-2 space-y-1.5 text-sm text-muted">
+                  {d.tasks.map((task) => (
+                    <li class="flex gap-2">
+                      <Icon name="check" size={14} class="mt-1 shrink-0 text-accent" />
+                      {task}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {d.skills.length > 0 && (
+              <ul class="mt-auto flex flex-wrap gap-1.5 pt-5">
+                {d.skills.map((s) => <li class="chip">{s}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}

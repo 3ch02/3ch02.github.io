@@ -5,30 +5,59 @@ import { useI18n } from '@/i18n';
 import Icon from './Icon.astro';
 import Terminal from './Terminal.astro';
 
+interface Props {
+  /** Real figures computed from the content collections — nothing is typed by hand. */
+  stats?: { competitions: number; podiums: number; writeups: number; certifications: number };
+}
+const { stats } = Astro.props;
 const { locale, t, href } = useI18n(Astro.url);
+
+const figures = stats
+  ? [
+      { value: stats.competitions, label: t.hero.stats.competitions, to: '/ctf' },
+      { value: stats.podiums, label: t.hero.stats.podiums, to: '/ctf' },
+      { value: stats.writeups, label: t.hero.stats.writeups, to: '/writeups' },
+      { value: stats.certifications, label: t.hero.stats.certifications, to: '/certifications' },
+    ].filter((f) => f.value > 0)
+  : [];
 ---
 
 <section class="relative overflow-hidden">
   <div class="grid-backdrop pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="container-page relative grid items-center gap-12 pt-16 pb-20 sm:pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pt-28 lg:pb-28">
+  <div
+    class="pointer-events-none absolute top-[-12rem] left-1/2 h-[32rem] w-[56rem] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-page relative grid items-center gap-14 pt-14 pb-14 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pt-28 lg:pb-20">
     <div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1 font-mono text-xs text-muted">
-        <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-        <span class="hidden sm:inline">{t.site.role} ·</span>
-        {SITE.school}
+      <p class="rise inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1 pr-3.5 pl-2.5 font-mono text-xs text-muted backdrop-blur-sm">
+        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-accent motion-reduce:hidden"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+        </span>
+        <span class="truncate">
+          <span class="sr-only">{t.hero.based} </span>{SITE.location}<span class="text-subtle"> · </span>{SITE.school}
+        </span>
       </p>
 
-      <h1 class="mt-6">
-        <span class="block font-mono text-5xl font-bold tracking-tight text-fg sm:text-6xl lg:text-7xl">
-          3ch<span class="text-accent">0</span>
+      <h1 class="mt-7">
+        <span class="rise block font-mono text-6xl font-bold tracking-tighter sm:text-7xl lg:text-8xl [--d:1]">
+          <span class="text-gradient">3ch</span><span class="text-accent">0</span>
         </span>
-        <span class="mt-3 block text-xl font-medium tracking-tight text-muted sm:text-2xl">{SITE.name}</span>
+        <span class="rise mt-3 block text-xl font-medium tracking-tight text-fg/90 sm:text-2xl [--d:2]">{SITE.name}</span>
       </h1>
 
-      <p class="mt-6 text-lg font-medium text-fg sm:text-xl">{t.site.role}</p>
-      <p class="mt-1 font-mono text-sm text-accent">{t.site.focus.join(' • ')}</p>
+      <div class="rise mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 [--d:3]">
+        <p class="text-lg font-medium text-fg sm:text-xl">{t.site.role}</p>
+        <span class="hidden h-4 w-px bg-line-strong sm:block" aria-hidden="true"></span>
+        <ul class="flex flex-wrap gap-1.5" aria-label={t.site.tagline}>
+          {t.site.focus.map((f) => <li class="chip border-accent/20 bg-accent/5 text-accent">{f}</li>)}
+        </ul>
+      </div>
 
-      <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
+      <p class="rise mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-[1.05rem] [--d:4]">
         {
           locale === 'fr'
             ? "J'étudie la cybersécurité, avec un intérêt marqué pour les systèmes et les réseaux. J'apprends en montant des labs, en cassant des choses en CTF, en analysant ce qui s'est passé, puis en l'écrivant. Ce site rassemble ce travail."
@@ -36,9 +65,9 @@ const { locale, t, href } = useI18n(Astro.url);
         }
       </p>
 
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a href={href('/projects')} class="btn-primary">
-          {t.hero.viewProjects} <Icon name="arrow" size={16} />
+      <div class="rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap [--d:5]">
+        <a href={href('/projects')} class="btn-primary group">
+          {t.hero.viewProjects} <Icon name="arrow" size={16} class="transition-transform group-hover:translate-x-0.5" />
         </a>
         <a href={href('/writeups')} class="btn-ghost">
           <Icon name="file" size={16} /> {t.hero.readWriteups}
@@ -58,14 +87,14 @@ const { locale, t, href } = useI18n(Astro.url);
 
       {
         SOCIALS.length > 0 && (
-          <ul class="mt-8 flex items-center gap-2">
+          <ul class="rise mt-8 flex items-center gap-2 [--d:6]">
             {SOCIALS.map((s) => (
               <li>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="me noopener"
-                  class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-line-strong hover:text-fg"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface/50 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/30 hover:text-accent"
                   aria-label={s.label}
                   title={s.label}
                 >
@@ -78,8 +107,41 @@ const { locale, t, href } = useI18n(Astro.url);
       }
     </div>
 
-    <div class="w-full max-w-md justify-self-center lg:justify-self-end">
-      <Terminal />
+    <div class="rise relative w-full max-w-md justify-self-center lg:justify-self-end [--d:3]">
+      <!-- Echo / signal motif from the logo, enlarged behind the terminal -->
+      <svg
+        viewBox="0 0 200 200"
+        class="pointer-events-none absolute -top-16 -right-16 h-64 w-64 text-accent/20 sm:-right-20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        aria-hidden="true"
+      >
+        <circle cx="100" cy="100" r="40"></circle>
+        <circle cx="100" cy="100" r="64" opacity="0.6"></circle>
+        <circle cx="100" cy="100" r="88" opacity="0.3"></circle>
+      </svg>
+      <div class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-linear-to-br from-accent/10 via-transparent to-accent-2/10 blur-2xl" aria-hidden="true"></div>
+      <div class="relative">
+        <Terminal />
+      </div>
     </div>
   </div>
+
+  {
+    figures.length > 0 && (
+      <div class="container-page relative pb-6">
+        <dl class="rise grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4 [--d:7]">
+          {figures.map((f) => (
+            <div class="relative flex flex-col bg-surface/90 px-5 py-4 transition-colors hover:bg-surface-2">
+              <dt class="order-2 mt-1 text-xs text-muted">
+                <a href={href(f.to)} class="after:absolute after:inset-0 after:content-['']">{f.label}</a>
+              </dt>
+              <dd class="order-1 font-mono text-2xl font-semibold text-fg tabular-nums sm:text-3xl">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
 </section>

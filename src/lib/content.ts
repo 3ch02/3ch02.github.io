@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { slugify } from './utils';
+import { COMPETITION_EVENTS as COMPETITION_LIST } from '@/config/site';
 
 type Lang = 'en' | 'fr';
 type Translatable = 'projects' | 'ctf' | 'achievements';
@@ -21,15 +22,20 @@ type Entry = { collection: string; id: string; data: Record<string, unknown> };
 async function localize<E extends Entry>(entry: E, lang: Lang): Promise<E> {
   const tr = await translationOf(entry, lang);
   if (!tr) return entry;
-  const { stages, ...text } = tr.data;
+  const { stages, disciplines, seo, ...text } = tr.data as Record<string, unknown>;
   const data: Record<string, unknown> = { ...entry.data };
   for (const [k, v] of Object.entries(text)) if (v !== undefined && k in data) data[k] = v;
-  if (stages && Array.isArray(data.stages)) {
-    data.stages = data.stages.map((s: object, i: number) => ({
-      ...s,
-      ...Object.fromEntries(Object.entries(stages[i] ?? {}).filter(([, v]) => v)),
+  // Lists of objects are translated item by item, in the same order as the original.
+  const mergeList = (key: string, list: unknown) => {
+    if (!Array.isArray(list) || !Array.isArray(data[key])) return;
+    data[key] = (data[key] as object[]).map((item, i) => ({
+      ...item,
+      ...Object.fromEntries(Object.entries((list[i] as object) ?? {}).filter(([, v]) => v)),
     }));
-  }
+  };
+  mergeList('stages', stages);
+  mergeList('disciplines', disciplines);
+  if (seo && typeof seo === 'object') data.seo = { ...(data.seo as object), ...seo };
   return { ...entry, data };
 }
 
@@ -117,8 +123,8 @@ export type { Stage };
 // Write-up sources (the `ctf` field): competitions vs training platforms
 // ---------------------------------------------------------------------------
 
-/** Events that are competitions even without a page in src/content/ctf/ */
-const COMPETITION_EVENTS = new Set(['EcowsCTF', 'boroCTF']);
+/** Events that are competitions even without a page in src/content/ctf/ (configured in src/config/site.ts) */
+const COMPETITION_EVENTS = new Set(COMPETITION_LIST);
 
 /** "picoCTF 2026" → "picoCTF", "Hackropole (FCSC)" → "Hackropole", "Kali Team CTF 26" → "Kali Team CTF" */
 export const sourceFamily = (ctf: string) =>

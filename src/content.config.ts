@@ -87,6 +87,18 @@ const stage = z.object({
   note: z.string().optional(),
 });
 
+/** A track of a competition's format (e.g. Defense, Jeopardy, Code Review). */
+const discipline = z.object({
+  name: z.string(),
+  /** Icon key from src/components/Icon.astro */
+  icon: z.string().optional(),
+  summary: z.string(),
+  /** What the track asked participants to do */
+  tasks: z.array(z.string()).default([]),
+  /** Skills or categories involved, shown as chips */
+  skills: z.array(z.string()).default([]),
+});
+
 const ctf = defineCollection({
   loader: glob({ pattern, base: './src/content/ctf' }),
   schema: ({ image }) =>
@@ -107,6 +119,16 @@ const ctf = defineCollection({
       stages: z.array(stage).min(1),
       /** Cover photo shown on the Achievements card, before clicking through. Optional. */
       cover: image().optional(),
+      /** Pinned first on the home page (otherwise the most recent competitions are shown) */
+      featured: z.boolean().default(false),
+      /** Title earned, e.g. "National Champions". Set it and the competition gets the spotlight presentation. */
+      honor: z.string().optional(),
+      /** Where the competition (or its final) took place */
+      location: z.string().optional(),
+      /** Tracks of the competition format, shown on the competition page */
+      disciplines: z.array(discipline).default([]),
+      /** Overrides for the competition page's <title> (used as-is) and meta description */
+      seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
       draft: z.boolean().default(false),
     }),
 });
@@ -168,12 +190,28 @@ const translations = defineCollection({
   loader: glob({ pattern, base: './src/content/translations' }),
   schema: z.object({
     title: z.string().optional(),
+    /** Competition name (ctf entries use `name` rather than `title`) */
+    name: z.string().optional(),
     summary: z.string().optional(),
     format: z.string().optional(),
     role: z.string().optional(),
     headline: z.string().optional(),
     /** Same order as the original `stages` */
     stages: z.array(z.object({ name: z.string().optional(), note: z.string().optional() })).optional(),
+    honor: z.string().optional(),
+    location: z.string().optional(),
+    /** Same order as the original `disciplines` */
+    disciplines: z
+      .array(
+        z.object({
+          name: z.string().optional(),
+          summary: z.string().optional(),
+          tasks: z.array(z.string()).optional(),
+          skills: z.array(z.string()).optional(),
+        }),
+      )
+      .optional(),
+    seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
   }),
 });
 

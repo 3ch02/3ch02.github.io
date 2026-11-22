@@ -20,6 +20,19 @@ stages:
     status: completed      # completed | ongoing | upcoming
     rank: 3
     # outOf: 40            # optional: number of teams
+# featured: true           # optional: pinned first on the home page (default: most recent first)
+# location: "Lomé, Togo"   # optional
+# honor: "National Champions"   # optional: title earned. Gives the competition the "spotlight"
+#                               # presentation (CTF page, its own page, and the home page if featured).
+# disciplines:             # optional: tracks of the format, shown on the competition page
+#   - name: "Defense"
+#     icon: shield         # any key of src/components/Icon.astro
+#     summary: "What the track was about."
+#     tasks: ["What participants had to do"]
+#     skills: ["Blue Team", "System Hardening"]
+# seo:                     # optional: overrides for the competition page
+#   title: "Full <title>, used as-is"
+#   description: "Meta description"
 # cover: ./images/my-photo.jpg   # optional: shown on the Achievements card before clicking through.
                                   # Put the image next to this file (e.g. src/content/ctf/images/),
                                   # any format (jpg/png/webp…) — Astro optimises it automatically.

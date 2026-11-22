@@ -11,13 +11,15 @@ export interface SEOProps {
   publishedTime?: Date;
   tags?: string[];
   noindex?: boolean;
+  /** Use `title` as the complete <title>, without the " · 3ch0" suffix */
+  absoluteTitle?: boolean;
 }
 
 const { locale, t } = useI18n(Astro.url);
-const { title, description = t.site.description, image = SITE.ogImage, type = 'website', publishedTime, tags = [], noindex = false } =
+const { title, description = t.site.description, image = SITE.ogImage, type = 'website', publishedTime, tags = [], noindex = false, absoluteTitle = false } =
   Astro.props as SEOProps;
 
-const fullTitle = title ? `${title} · ${SITE.handle}` : `${SITE.title} | ${t.site.tagline}`;
+const fullTitle = title ? (absoluteTitle ? title : `${title} · ${SITE.handle}`) : `${SITE.title} | ${t.site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(url(image), Astro.site);
 

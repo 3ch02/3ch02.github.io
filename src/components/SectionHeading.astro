@@ -7,19 +7,30 @@ interface Props {
   title: string;
   href?: string;
   linkLabel?: string;
+  /** Optional section number shown before the eyebrow, e.g. "01" */
+  index?: string;
+  description?: string;
 }
 const { t, href: to } = useI18n(Astro.url);
-const { eyebrow, title, href, linkLabel = t.common.viewAll } = Astro.props;
+const { eyebrow, title, href, linkLabel = t.common.viewAll, index, description } = Astro.props;
 ---
 
-<div class="mb-8 flex items-end justify-between gap-4">
-  <div>
-    <p class="eyebrow">{eyebrow}</p>
-    <h2 class="section-title mt-2">{title}</h2>
+<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div class="max-w-2xl">
+    <p class="eyebrow flex items-center gap-2.5">
+      {index && <span class="text-subtle">{index}</span>}
+      {index && <span class="h-px w-6 bg-accent/50" aria-hidden="true" />}
+      {eyebrow}
+    </p>
+    <h2 class="section-title mt-2.5">{title}</h2>
+    {description && <p class="mt-3 text-muted">{description}</p>}
   </div>
   {
     href && (
-      <a href={to(href)} class="group inline-flex shrink-0 items-center gap-1.5 text-sm text-muted hover:text-fg">
+      <a
+        href={to(href)}
+        class="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-line px-3.5 py-1.5 text-sm text-muted transition-colors hover:border-line-strong hover:text-fg sm:self-auto"
+      >
         {linkLabel}
         <Icon name="arrow" size={15} class="transition-transform group-hover:translate-x-0.5" />
       </a>

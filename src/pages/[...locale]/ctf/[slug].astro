@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import ArticleLayout from '@/layouts/ArticleLayout.astro';
 import CompetitionCard from '@/components/CompetitionCard.astro';
+import ChampionSpotlight from '@/components/ChampionSpotlight.astro';
+import DisciplineGrid from '@/components/DisciplineGrid.astro';
 import WriteupCard from '@/components/WriteupCard.astro';
 import { bodyOf, currentResult, getCompetitions, getWriteups, writeupsFor } from '@/lib/content';
 import { useI18n, withLocales } from '@/i18n';
@@ -12,7 +14,7 @@ export async function getStaticPaths() {
 
 const { locale, t } = useI18n(Astro.url);
 const entry = (await getCompetitions(locale)).find((c) => c.id === Astro.params.slug)!;
-const { name, team } = entry.data;
+const { name, team, honor, disciplines, seo } = entry.data;
 const related = writeupsFor(entry, await getWriteups());
 const { stage, pending } = currentResult(entry);
 const { Content } = await render(await bodyOf(entry, locale));
@@ -22,23 +24,41 @@ const description = stage?.rank
   : t.ctf.teamOnly(team);
 ---
 
-<ArticleLayout title={name} description={description} back={{ href: '/ctf', label: t.ctf.back }}>
+<ArticleLayout
+  title={name}
+  description={description}
+  seoTitle={seo?.title}
+  metaDescription={seo?.description}
+  back={{ href: '/ctf', label: t.ctf.back }}
+>
   <span slot="meta-top" class="eyebrow">CTF</span>
 
-  <div slot="meta" class="mt-8 max-w-xl">
-    <CompetitionCard entry={entry} writeupCount={related.length} detailed link={false} />
-  </div>
+  {
+    honor ? (
+      <div slot="meta" class="mt-8">
+        <ChampionSpotlight entry={entry} link={false} />
+      </div>
+    ) : (
+      <div slot="meta" class="mt-8 max-w-xl">
+        <CompetitionCard entry={entry} writeupCount={related.length} detailed link={false} />
+      </div>
+    )
+  }
 
   <Content />
 
-  <section slot="after" class="mt-14">
-    <h2 class="mb-5 text-xl font-semibold text-fg">{t.ctf.writeupsTitle}</h2>
-    {
-      related.length > 0 ? (
-        <div class="grid gap-5 sm:grid-cols-2">{related.map((w) => <WriteupCard entry={w} />)}</div>
-      ) : (
-        <p class="text-sm text-muted">{t.ctf.noWriteups}</p>
-      )
-    }
-  </section>
+  <div slot="after">
+    <DisciplineGrid disciplines={disciplines} />
+
+    <section class="mt-14">
+      <h2 class="mb-5 text-xl font-semibold text-fg">{t.ctf.writeupsTitle}</h2>
+      {
+        related.length > 0 ? (
+          <div class="grid gap-5 sm:grid-cols-2">{related.map((w) => <WriteupCard entry={w} />)}</div>
+        ) : (
+          <p class="text-sm text-muted">{t.ctf.noWriteups}</p>
+        )
+      }
+    </section>
+  </div>
 </ArticleLayout>

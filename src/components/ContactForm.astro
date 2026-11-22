@@ -67,7 +67,7 @@ const field =
     const idle = label.textContent;
     const show = (ok: boolean) => {
       result.textContent = (ok ? form.dataset.success : form.dataset.error) ?? '';
-      result.className = `text-sm ${ok ? 'text-accent' : 'text-[#e0707a]'}`;
+      result.className = `text-sm ${ok ? 'text-accent' : 'text-danger'}`;
     };
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

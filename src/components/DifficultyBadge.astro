@@ -7,7 +7,7 @@ interface Props {
 const { difficulty } = Astro.props;
 const { t } = useI18n(Astro.url);
 const level = { Easy: 1, Medium: 2, Hard: 3, Insane: 4 }[difficulty];
-const color = { Easy: 'bg-accent', Medium: 'bg-warn', Hard: 'bg-bronze', Insane: 'bg-[#e0707a]' }[difficulty];
+const color = { Easy: 'bg-accent', Medium: 'bg-warn', Hard: 'bg-bronze', Insane: 'bg-danger' }[difficulty];
 ---
 
 <span class="inline-flex items-center gap-1.5 font-mono text-[0.72rem] text-muted" title={`${t.writeups.difficulty}: ${difficulty}`}>
