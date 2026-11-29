@@ -1,5 +1,5 @@
 ---
-import { NAV, SITE, SOCIALS } from '@/config/site';
+import { CV, NAV, SITE, SOCIALS } from '@/config/site';
 import { url } from '@/lib/utils';
 import { useI18n } from '@/i18n';
 import Logo from './Logo.astro';
@@ -50,6 +50,16 @@ const { t, href } = useI18n(Astro.url);
             {t.nav.contact}
           </a>
         </li>
+        {
+          CV.available && (
+            <li>
+              <a class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg" href={url(CV.href)} download>
+                <Icon name="download" size={16} class="text-subtle transition-colors group-hover:text-accent" />
+                {t.hero.downloadCv}
+              </a>
+            </li>
+          )
+        }
         <li>
           <a class="group inline-flex items-center gap-2.5 text-muted transition-colors hover:text-fg" href={url('/rss.xml')}>
             <Icon name="rss" size={16} class="text-subtle transition-colors group-hover:text-accent" />

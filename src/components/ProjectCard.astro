@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { useI18n } from '@/i18n';
 import StatusBadge from './StatusBadge.astro';
 import Icon from './Icon.astro';
@@ -9,7 +10,7 @@ interface Props {
   highlight?: boolean;
 }
 const { entry, highlight = false } = Astro.props;
-const { title, summary, status, stack, tags, draft, repo, demo } = entry.data;
+const { title, summary, status, stack, tags, draft, repo, demo, cover, coverAlt } = entry.data;
 const { t, href } = useI18n(Astro.url);
 const chips = (stack.length ? stack : tags).slice(0, highlight ? 8 : 5);
 ---
@@ -21,7 +22,7 @@ const chips = (stack.length ? stack : tags).slice(0, highlight ? 8 : 5);
   ]}
 >
   {
-    highlight && (
+    highlight && !cover && (
       <div class="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 md:block" aria-hidden="true">
         <div class="grid-backdrop absolute inset-0 opacity-30 [mask-image:linear-gradient(to_left,#000,transparent)]" />
         <div class="absolute top-1/2 right-10 h-48 w-48 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
@@ -29,8 +30,23 @@ const chips = (stack.length ? stack : tags).slice(0, highlight ? 8 : 5);
     )
   }
 
+  {
+    cover && !highlight && (
+      <div class="-mx-6 -mt-6 mb-5 aspect-[16/9] overflow-hidden border-b border-line bg-surface-2">
+        <Image
+          src={cover}
+          alt={coverAlt ?? title}
+          widths={[400, 800]}
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+    )
+  }
+
   <div class="flex flex-col">
-    <div class="flex items-center justify-between gap-3">
+    <!-- On the wide card the status sits next to the icon, not adrift in the middle of the card -->
+    <div class:list={['flex items-center gap-3', highlight ? 'justify-between md:justify-start' : 'justify-between']}>
       <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent transition-colors group-hover:border-accent/30">
         <Icon name={highlight ? 'layers' : 'folder'} size={17} />
       </span>
@@ -40,12 +56,25 @@ const chips = (stack.length ? stack : tags).slice(0, highlight ? 8 : 5);
       </div>
     </div>
     <h3 class:list={['mt-5 font-semibold tracking-tight text-balance text-fg', highlight ? 'text-xl sm:text-2xl' : 'text-lg']}>
-      <a href={href(`/projects/${entry.id}`)} class="after:absolute after:inset-0 after:content-['']">{title}</a>
+      <a href={href(`/projects/${entry.id}`)} class="transition-colors group-hover:text-accent after:absolute after:inset-0 after:content-['']">{title}</a>
     </h3>
     <p class:list={['mt-2 leading-relaxed text-pretty text-muted', highlight ? 'text-[0.95rem] sm:text-base' : 'text-sm']}>{summary}</p>
   </div>
 
   <div class:list={['mt-auto pt-5', highlight && 'md:mt-0 md:flex md:flex-col md:justify-end md:pt-0']}>
+    {
+      cover && highlight && (
+        <div class="mb-5 aspect-[16/9] overflow-hidden rounded-lg border border-line bg-surface-2">
+          <Image
+            src={cover}
+            alt={coverAlt ?? title}
+            widths={[400, 800, 1200]}
+            sizes="(min-width: 768px) 440px, 100vw"
+            class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
+      )
+    }
     <ul class="flex flex-wrap gap-1.5">
       {chips.map((s) => <li class="chip">{s}</li>)}
     </ul>

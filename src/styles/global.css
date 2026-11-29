@@ -260,6 +260,32 @@
     animation-range: 0 96px;
   }
 }
+/* Reading progress: a hairline under the header that fills as the page scrolls.
+   Pure CSS; stays hidden where scroll-driven animations are unsupported. */
+.scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  pointer-events: none;
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
 /* An open mobile menu always needs an opaque header behind it. */
 .site-header:has([data-menu-toggle][aria-expanded='true']) {
   animation: none;

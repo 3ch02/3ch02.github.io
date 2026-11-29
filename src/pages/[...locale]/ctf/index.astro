@@ -18,7 +18,7 @@ const [competitions, writeups, achievements] = await Promise.all([getCompetition
 
 // Competitions that earned a title are presented first, in full.
 const champions = competitions.filter((c) => c.data.honor);
-const podiums =competitions.filter((c) => (currentResult(c).stage?.rank ?? 99) <= 3).length;
+const podiums = competitions.filter((c) => (currentResult(c).stage?.rank ?? 99) <= 3).length;
 // Write-ups actually tied to a competition (vs. training-platform write-ups shown on /writeups/)
 const byCompetition = new Map(competitions.map((c) => [c.id, writeupsFor(c, writeups)]));
 const linkedWriteups = [...byCompetition.values()].flat();
@@ -61,7 +61,9 @@ const stats = [
     achievements.length > 0 && (
       <section class="container-page mb-16">
         <SectionHeading eyebrow={t.achievements.eyebrow} title={t.achievements.title} />
-        <div class="grid gap-5 lg:grid-cols-2">{achievements.map((a) => <div class="reveal"><AchievementCard entry={a} /></div>)}</div>
+        <div class:list={['grid gap-5 md:grid-cols-2', achievements.length % 3 === 0 && 'lg:grid-cols-3']}>
+          {achievements.map((a) => <div class="reveal"><AchievementCard entry={a} /></div>)}
+        </div>
       </section>
     )
   }

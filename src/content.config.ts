@@ -23,6 +23,12 @@ export const WRITEUP_CATEGORIES = [
   'Boot2Root',
   'Mobile',
   'Network',
+  'Cloud',
+  'Hardware',
+  'IoT',
+  'ICS',
+  'AI',
+  'CTI',
 ] as const;
 
 export const DIFFICULTIES = ['Easy', 'Medium', 'Hard', 'Insane'] as const;
@@ -59,20 +65,25 @@ const writeups = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern, base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    status: z.enum(['in-progress', 'completed', 'planned', 'archived']),
-    date: z.coerce.date(),
-    tags,
-    stack: z.array(z.string()).default([]),
-    repo: z.url().optional(),
-    demo: z.url().optional(),
-    featured: z.boolean().default(false),
-    /** Lower comes first */
-    order: z.number().default(100),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(),
+      status: z.enum(['in-progress', 'completed', 'planned', 'archived']),
+      date: z.coerce.date(),
+      tags,
+      stack: z.array(z.string()).default([]),
+      repo: z.url().optional(),
+      demo: z.url().optional(),
+      /** Screenshot or diagram shown on the card and at the top of the project page. Optional. */
+      cover: image().optional(),
+      /** Alt text for `cover` (defaults to the project title) */
+      coverAlt: z.string().optional(),
+      featured: z.boolean().default(false),
+      /** Lower comes first */
+      order: z.number().default(100),
+      draft: z.boolean().default(false),
+    }),
 });
 
 const stage = z.object({

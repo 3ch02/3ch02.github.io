@@ -14,6 +14,8 @@ stack:
   - Wazuh
 # repo: https://github.com/<user>/<repo>
 # demo: https://...
+# cover: ./images/my-project.png   # optional: screenshot/diagram on the card and the project page
+# coverAlt: "Network topology of the lab"
 draft: true                # remove when ready to publish
 ---
 

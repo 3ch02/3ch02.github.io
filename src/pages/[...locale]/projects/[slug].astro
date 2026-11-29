@@ -4,6 +4,7 @@ import ArticleLayout from '@/layouts/ArticleLayout.astro';
 import StatusBadge from '@/components/StatusBadge.astro';
 import Tag from '@/components/Tag.astro';
 import Icon from '@/components/Icon.astro';
+import { Image } from 'astro:assets';
 import { bodyOf, getProjects } from '@/lib/content';
 import { useI18n, withLocales } from '@/i18n';
 
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
 
 const { locale, t } = useI18n(Astro.url);
 const entry = (await getProjects(locale)).find((p) => p.id === Astro.params.slug)!;
-const { title, summary, status, stack, tags, repo, demo, draft } = entry.data;
+const { title, summary, status, stack, tags, repo, demo, draft, cover, coverAlt } = entry.data;
 const { Content, headings } = await render(await bodyOf(entry, locale));
 ---
 
@@ -49,6 +50,14 @@ const { Content, headings } = await render(await bodyOf(entry, locale));
       )
     }
   </div>
+
+  {
+    cover && (
+      <figure class="not-prose mb-10 overflow-hidden rounded-xl border border-line bg-surface-2">
+        <Image src={cover} alt={coverAlt ?? title} widths={[640, 960, 1440]} sizes="(min-width: 1024px) 760px, 100vw" class="h-auto w-full" loading="eager" />
+      </figure>
+    )
+  }
 
   <Content />
 

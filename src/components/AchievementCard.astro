@@ -7,6 +7,7 @@ import { useI18n } from '@/i18n';
 import { formatMonth, isoDate } from '@/lib/utils';
 import Medal from './Medal.astro';
 import StatusBadge from './StatusBadge.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   entry: CollectionEntry<'achievements'>;
@@ -33,9 +34,9 @@ const line =
 const { Content } = await render(await bodyOf(entry, locale));
 ---
 
-<article class="card group relative flex flex-col overflow-hidden hover:border-line-strong">
+<article class="@container card group relative flex h-full flex-col overflow-hidden hover:border-line-strong">
   {
-    cover && (
+    cover ? (
       <div class="relative aspect-[21/9] overflow-hidden bg-surface-2">
         <Image
           src={cover}
@@ -46,9 +47,28 @@ const { Content } = await render(await bodyOf(entry, locale));
         />
         <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-surface via-surface/10 to-transparent" aria-hidden="true" />
       </div>
+    ) : (
+      // No photo: a decorative band of the same size, so cards in a row stay aligned.
+      <div class="relative aspect-[21/9] overflow-hidden border-b border-line bg-surface-2" aria-hidden="true">
+        <div class="grid-backdrop absolute inset-0 opacity-50" />
+        <div
+          class:list={[
+            'absolute inset-0 bg-radial-[at_50%_115%] to-transparent to-70%',
+            medal === 'gold' ? 'from-gold/25' : medal === 'silver' ? 'from-silver/20' : medal === 'bronze' ? 'from-bronze/20' : 'from-accent/15',
+          ]}
+        />
+        <Icon
+          name="trophy"
+          size={44}
+          class:list={[
+            'absolute top-1/2 left-1/2 -translate-1/2 opacity-60 transition-transform duration-500 group-hover:scale-110',
+            medal === 'gold' ? 'text-gold' : medal === 'silver' ? 'text-silver' : medal === 'bronze' ? 'text-bronze' : 'text-accent',
+          ]}
+        />
+      </div>
     )
   }
-  <div class="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
+  <div class="flex flex-1 flex-col gap-5 p-5 @md:flex-row @md:p-6">
     <Medal medal={medal} rank={rank} />
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-center justify-between gap-2">
