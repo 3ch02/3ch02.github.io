@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { medalFor } from '@/lib/content';
 import { formatNumber } from '@/lib/utils';
 import { useI18n } from '@/i18n';
+import { Image } from 'astro:assets';
 import Medal from './Medal.astro';
 import Icon from './Icon.astro';
 
@@ -20,7 +21,7 @@ interface Props {
   as?: 'h2' | 'h3';
 }
 const { entry, link = true, as: Heading = 'h2' } = Astro.props;
-const { name, honor, team, handle, location, year, stages, organizer, url: officialUrl } = entry.data;
+const { name, honor, team, handle, location, year, stages, organizer, url: officialUrl, cover } = entry.data;
 const { locale, t, href } = useI18n(Astro.url);
 
 const ranked = stages.filter((s) => s.status === 'completed' && s.rank);
@@ -46,6 +47,21 @@ const facts = [
   <div class="pointer-events-none absolute -top-40 left-1/4 -z-10 h-80 w-[36rem] rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true"></div>
   <div class="pointer-events-none absolute -right-24 -bottom-32 -z-10 h-72 w-72 rounded-full bg-accent/[0.06] blur-3xl" aria-hidden="true"></div>
   <div class="grid-backdrop pointer-events-none absolute inset-0 -z-10 opacity-20" aria-hidden="true"></div>
+
+  {
+    cover && link && (
+      <figure class="relative aspect-21/9 overflow-hidden border-b border-line @lg:aspect-16/5">
+        <Image
+          src={cover}
+          alt={`${shortName} — ${t.ctf.eventPhoto}`}
+          widths={[640, 1024, 1600]}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          class="h-full w-full object-cover object-top"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-surface via-surface/15 to-transparent" aria-hidden="true" />
+      </figure>
+    )
+  }
 
   <div class="grid gap-10 p-6 sm:p-10 @3xl:grid-cols-[1.25fr_1fr] @3xl:items-center @3xl:gap-14">
     <div>
