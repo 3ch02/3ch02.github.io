@@ -86,7 +86,7 @@ curl -s -b "sid=adm_f2...e" "$BASE/admin.php"
 ```
 
 ```
-Workspace administration — Signed in as the workspace owner.
+Workspace administration. Signed in as the workspace owner.
 Root signing key:
 WEBVERSE{REDACTED}
 ```

