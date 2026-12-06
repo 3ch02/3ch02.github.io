@@ -1,5 +1,5 @@
 ---
-title: "BakeTake — SSTI Twig vers RCE"
+title: "BakeTake"
 category: "Web"
 difficulty: "Easy"
 ctf: "HackTheWeb 2026"
@@ -16,7 +16,7 @@ summary: "Le champ message de l'aperçu de gâteau est injecté dans la source d
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 
@@ -28,7 +28,7 @@ L'indice pointe vers la **façon dont l'aperçu est construit** : un message uti
 
 - Backend **PHP** (`index.php`, `order.php`, `preview.php`).
 - `/order.php` : formulaire `POST /preview.php` avec les champs `cake`, `size`, `flavor`, `occasion`, **`message`**.
-- La réponse rend `Your cake will say: <message>` — candidat SSTI.
+- La réponse rend `Your cake will say: <message>`, candidat SSTI.
 
 ### Détection du moteur
 
@@ -43,7 +43,7 @@ message=${7*7}      -> ${7*7}       (pas d'évaluation)
 
 ## Exploitation
 
-Twig expose les filtres `filter` / `map`, qui acceptent un **callable PHP** — on y passe `system` :
+Twig expose les filtres `filter` / `map`, qui acceptent un **callable PHP**, on y passe `system` :
 
 ```twig
 {{ ["id"] | filter("system") | join }}

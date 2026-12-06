@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { locale, t } = useI18n(Astro.url);
 const tag = Astro.params.tag!;
-const writeups = (await getWriteups()).filter((w) => w.data.tags.includes(tag));
+const writeups = (await getWriteups(locale)).filter((w) => w.data.tags.includes(tag));
 const projects = (await getProjects(locale)).filter((p) => p.data.tags.includes(tag));
 const total = writeups.length + projects.length;
 ---

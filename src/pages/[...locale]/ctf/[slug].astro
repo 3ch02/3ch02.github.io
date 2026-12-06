@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { locale, t } = useI18n(Astro.url);
 const entry = (await getCompetitions(locale)).find((c) => c.id === Astro.params.slug)!;
 const { name, team, honor, disciplines, seo } = entry.data;
-const related = writeupsFor(entry, await getWriteups());
+const related = writeupsFor(entry, await getWriteups(locale));
 const { stage, pending } = currentResult(entry);
 const { Content } = await render(await bodyOf(entry, locale));
 

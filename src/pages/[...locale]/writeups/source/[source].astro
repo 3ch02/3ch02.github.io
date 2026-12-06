@@ -11,9 +11,9 @@ export async function getStaticPaths() {
 }
 
 const { source } = Astro.props;
-const all = await getWriteups();
+const { locale, t } = useI18n(Astro.url);
+const all = await getWriteups(locale);
 const entries = all.filter((w) => sourceFamily(w.data.ctf) === source.name);
-const { t } = useI18n(Astro.url);
 const description = t.writeups.sourceDescription(entries.length, source.name, source.kind === 'competition');
 ---
 

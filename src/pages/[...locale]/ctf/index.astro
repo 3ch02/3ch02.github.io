@@ -14,7 +14,7 @@ export const getStaticPaths = () => withLocales();
 
 const { locale, t, href } = useI18n(Astro.url);
 
-const [competitions, writeups, achievements] = await Promise.all([getCompetitions(locale), getWriteups(), getAchievements(locale)]);
+const [competitions, writeups, achievements] = await Promise.all([getCompetitions(locale), getWriteups(locale), getAchievements(locale)]);
 
 // Competitions that earned a title are presented first, in full.
 const champions = competitions.filter((c) => c.data.honor);

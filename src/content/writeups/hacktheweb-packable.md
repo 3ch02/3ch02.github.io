@@ -1,5 +1,5 @@
 ---
-title: "Packable — désérialisation PyYAML non authentifiée"
+title: "Packable"
 category: "Web"
 difficulty: "Easy"
 ctf: "HackTheWeb 2026"
@@ -16,7 +16,7 @@ summary: "L'import d'un profil de contrôleur .yml est parsé avec yaml.unsafe_l
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 
@@ -73,7 +73,7 @@ WEBVERSE{REDACTED}
 '
 ```
 
-> La sortie est aussi sauvegardée dans `/replays/<slug>-<ts>.txt`, lisible via HTTP — vecteur d'exfiltration alternatif si la réflexion dans `name` était filtrée.
+> La sortie est aussi sauvegardée dans `/replays/<slug>-<ts>.txt`, lisible via HTTP : vecteur d'exfiltration alternatif si la réflexion dans `name` était filtrée.
 
 ## Récapitulatif
 

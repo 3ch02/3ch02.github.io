@@ -11,8 +11,8 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const { t } = useI18n(Astro.url);
-const all = await getWriteups();
+const { locale, t } = useI18n(Astro.url);
+const all = await getWriteups(locale);
 const entries = all.filter((w) => w.data.category === category);
 ---
 

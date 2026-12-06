@@ -5,7 +5,7 @@ import DifficultyBadge from '@/components/DifficultyBadge.astro';
 import Tag from '@/components/Tag.astro';
 import WriteupCard from '@/components/WriteupCard.astro';
 import Icon from '@/components/Icon.astro';
-import { categorySlug, getCompetitions, getWriteups, sourceFamily } from '@/lib/content';
+import { bodyOf, categorySlug, getCompetitions, getWriteups, localizeWriteup, sourceFamily } from '@/lib/content';
 import { formatDate, isoDate, readingTime, slugify } from '@/lib/utils';
 import { useI18n, withLocales } from '@/i18n';
 
@@ -19,17 +19,21 @@ export async function getStaticPaths() {
   );
 }
 
-const { entry, newer, older } = Astro.props;
 const { locale, t, href } = useI18n(Astro.url);
+const [entry, newer, older] = await Promise.all(
+  [Astro.props.entry, Astro.props.newer, Astro.props.older].map((w) => w && localizeWriteup(w, locale)),
+);
 const { title, category, difficulty, ctf, date, tags, summary, points, draft, lang } = entry.data;
-const { Content, headings } = await render(entry);
+// bodyOf needs the original entry (its `lang`), not the localized copy whose `lang` is now the target.
+const body = await bodyOf(Astro.props.entry, locale);
+const { Content, headings } = await render(body);
 
 // Link the CTF name to its competition page when it exists
 const competitions = await getCompetitions();
 const competition = competitions.find((c) => c.id === entry.data.competition?.id || c.data.name === ctf);
 
 // Related: same category or shared tags
-const related = (await getWriteups())
+const related = (await getWriteups(locale))
   .filter((w) => w.id !== entry.id)
   .map((w) => ({ w, score: (w.data.category === category ? 2 : 0) + w.data.tags.filter((tag) => tags.includes(tag)).length }))
   .filter((x) => x.score > 0)
@@ -41,7 +45,7 @@ const meta = [
   { label: t.writeups.meta.category, value: category, href: `/writeups/category/${categorySlug(category)}` },
   { label: t.writeups.meta.source, value: ctf, href: competition ? `/ctf/${competition.id}` : `/writeups/source/${slugify(sourceFamily(ctf))}` },
   { label: t.writeups.meta.date, value: formatDate(date, locale), datetime: isoDate(date) },
-  { label: t.writeups.meta.reading, value: `${readingTime(entry.body)} ${t.writeups.min}` },
+  { label: t.writeups.meta.reading, value: `${readingTime(body.body)} ${t.writeups.min}` },
   ...(points ? [{ label: t.writeups.meta.points, value: String(points) }] : []),
 ];
 ---

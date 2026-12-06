@@ -3,7 +3,7 @@ import { slugify } from './utils';
 import { COMPETITION_EVENTS as COMPETITION_LIST } from '@/config/site';
 
 type Lang = 'en' | 'fr';
-type Translatable = 'projects' | 'ctf' | 'achievements';
+type Translatable = 'projects' | 'ctf' | 'achievements' | 'writeups';
 
 // ---------------------------------------------------------------------------
 // Translations (see the `translations` collection in src/content.config.ts)
@@ -13,8 +13,16 @@ let translationIndex: Promise<Map<string, CollectionEntry<'translations'>>> | un
 const translations = () =>
   (translationIndex ??= getCollection('translations').then((all) => new Map(all.map((t) => [t.id, t]))));
 
-const translationOf = async (entry: { collection: string; id: string }, lang: Lang) =>
-  lang === 'en' ? undefined : (await translations()).get(`${lang}/${entry.collection}/${entry.id}`);
+/**
+ * Projects, competitions and achievements are written in English and translated to French.
+ * Write-ups are mostly written in French (`lang: fr`): their English version lives in
+ * translations/en/writeups/<same file name>.md. No translation is looked up for an entry
+ * already written in the requested language.
+ */
+const translationOf = async (entry: { collection: string; id: string; data?: Record<string, unknown> }, lang: Lang) => {
+  const original = (entry.data?.lang as Lang | undefined) ?? 'en';
+  return lang === original ? undefined : (await translations()).get(`${lang}/${entry.collection}/${entry.id}`);
+};
 
 type Entry = { collection: string; id: string; data: Record<string, unknown> };
 
@@ -36,6 +44,8 @@ async function localize<E extends Entry>(entry: E, lang: Lang): Promise<E> {
   mergeList('stages', stages);
   mergeList('disciplines', disciplines);
   if (seo && typeof seo === 'object') data.seo = { ...(data.seo as object), ...seo };
+  // A translated write-up is now written in the requested language.
+  if ('lang' in data) data.lang = lang;
   return { ...entry, data };
 }
 
@@ -51,9 +61,14 @@ const published = ({ data }: { data: { draft: boolean } }) => import.meta.env.DE
 const byDateDesc = <T extends { data: { date: Date } }>(a: T, b: T) =>
   b.data.date.valueOf() - a.data.date.valueOf();
 
-export async function getWriteups() {
-  return (await getCollection('writeups', published)).sort(byDateDesc);
+/** Without `lang`, write-ups come in their original language (RSS, static paths). */
+export async function getWriteups(lang?: Lang) {
+  const all = (await getCollection('writeups', published)).sort(byDateDesc);
+  return lang ? localizeAll(all, lang) : all;
 }
+
+/** One write-up with its title/summary in the requested language when a translation exists. */
+export const localizeWriteup = (entry: CollectionEntry<'writeups'>, lang: Lang) => localize(entry, lang);
 
 export async function getProjects(lang: Lang = 'en') {
   const all = (await getCollection('projects', published)).sort((a, b) => a.data.order - b.data.order || byDateDesc(a, b));

@@ -1,5 +1,5 @@
 ---
-title: "Plotted (Steepline) — injection LLM vers exécution de code"
+title: "Plotted"
 category: "Web"
 difficulty: "Easy"
 ctf: "HackTheWeb 2026"
@@ -16,7 +16,7 @@ summary: "Un pipeline analytics LLM exécute une cellule Python qui exec() le co
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 
@@ -24,7 +24,7 @@ lang: fr
 
 Pipeline : `POST /api/query {q}` → un LLM **traduit le langage naturel en SQL**, l'exécute, puis un **second LLM écrit une cellule Python** que **le serveur exécute** pour produire le graphe. La réponse renvoie `sql`, `rows`, `code`, `console`, `chart`.
 
-## Recon — la backdoor dans la cellule générée
+## Recon : la backdoor dans la cellule générée
 
 Une requête anodine (`show total sales by month`) révèle que la cellule Python générée commence **systématiquement** par :
 
@@ -67,7 +67,7 @@ print(open("/fl"+"ag.txt").read())
 
 ### 5. Payload final
 
-On transforme l'expression Python en description « then »-chaînée et on l'envoie (quelques essais — les LLM sont non-déterministes) :
+On transforme l'expression Python en description « then »-chaînée et on l'envoie (quelques essais, les LLM sont non-déterministes) :
 
 ```
 SQL  : SELECT 'print(open("/fl"+"ag.txt").read())' AS cell

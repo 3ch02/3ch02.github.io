@@ -1,5 +1,5 @@
 ---
-title: "Boxed — injection SQL UNION sur SQLite"
+title: "Boxed"
 category: "Web"
 difficulty: "Easy"
 ctf: "HackTheWeb 2026"
@@ -15,7 +15,7 @@ summary: "Le paramètre id d'une page produit est concaténé sans quotes dans u
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 

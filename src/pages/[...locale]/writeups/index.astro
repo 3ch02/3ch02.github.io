@@ -11,9 +11,9 @@ import { useI18n, withLocales } from '@/i18n';
 
 export const getStaticPaths = () => withLocales();
 
-const { t, href } = useI18n(Astro.url);
+const { locale, t, href } = useI18n(Astro.url);
 
-const writeups = await getWriteups();
+const writeups = await getWriteups(locale);
 const featured = writeups.filter((w) => w.data.featured).slice(0, 3);
 const tags = countTags(writeups).slice(0, 20);
 ---

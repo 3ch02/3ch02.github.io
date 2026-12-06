@@ -20,7 +20,7 @@ const { locale, t, href } = useI18n(Astro.url);
 const [competitions, projects, writeups, certifications] = await Promise.all([
   getCompetitions(locale),
   getProjects(locale),
-  getWriteups(),
+  getWriteups(locale),
   getCertifications(),
 ]);
 // The featured competition with a title (`honor`) gets the spotlight; it is not repeated in the cards.

@@ -1,5 +1,5 @@
 ---
-title: "Keycard — SQLi dans le kid JWT et bypass de signature"
+title: "Keycard"
 category: "Web"
 difficulty: "Hard"
 ctf: "HackTheWeb 2026"
@@ -16,7 +16,7 @@ summary: "Le kid du JWT est concaténé dans une requête SQL : une injection UN
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 

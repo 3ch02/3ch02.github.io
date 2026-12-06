@@ -1,5 +1,5 @@
 ---
-title: "Compiled — prototype pollution vers RCE (gadget EJS)"
+title: "Compiled"
 category: "Web"
 difficulty: "Medium"
 ctf: "HackTheWeb 2026"
@@ -16,7 +16,7 @@ summary: "Un merge récursif non sécurisé d'un JSON de thème pollue Object.pr
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 

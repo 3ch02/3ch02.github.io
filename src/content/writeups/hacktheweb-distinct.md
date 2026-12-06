@@ -1,5 +1,5 @@
 ---
-title: "Distinct (Hookline) — SSRF, dict:// vers Redis et vol de session"
+title: "Distinct"
 category: "Web"
 difficulty: "Hard"
 ctf: "HackTheWeb 2026"
@@ -16,7 +16,7 @@ summary: "Un inspecteur de webhooks expose une SSRF au filtre anti-localhost inc
 lang: fr
 ---
 
-*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters) — write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
+*HackTheWeb CTF 2026 (WebverseLabs × Peshawar Pentesters). Write-up individuel, joué sous le pseudo **r0r0**. Flags volontairement masqués (`WEBVERSE{REDACTED}`).*
 
 ## Briefing
 
@@ -62,7 +62,7 @@ dict://   -> AUTORISÉ
 
 ```bash
 --data-raw '{"url":"dict://0:6379/info"}'
-# => redis_version:8.0.2  — un Redis tourne sur 127.0.0.1:6379
+# => redis_version:8.0.2  (un Redis tourne sur 127.0.0.1:6379)
 ```
 
 ### 3. SSRF Redis : voler la session owner
