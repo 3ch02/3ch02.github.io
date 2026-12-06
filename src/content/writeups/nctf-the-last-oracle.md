@@ -1,5 +1,5 @@
 ---
-title: "the-last-oracle — attaque de Håstad (RSA broadcast)"
+title: "the-last-oracle"
 category: "Cryptography"
 difficulty: "Hard"
 ctf: "NCTF 2026"

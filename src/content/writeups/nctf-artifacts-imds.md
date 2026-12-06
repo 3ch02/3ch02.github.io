@@ -1,5 +1,5 @@
 ---
-title: "artifacts-imds — SSRF vers l'IMDS et vol de rôle (famille cloud)"
+title: "artifacts-imds"
 category: "Cloud"
 ctf: "NCTF 2026"
 competition: nctf-2026

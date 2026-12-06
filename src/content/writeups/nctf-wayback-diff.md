@@ -1,5 +1,5 @@
 ---
-title: "wayback-diff — secret retiré retrouvé par diff d'archives"
+title: "wayback-diff"
 category: "OSINT"
 ctf: "NCTF 2026"
 competition: nctf-2026

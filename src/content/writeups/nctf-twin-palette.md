@@ -1,5 +1,5 @@
 ---
-title: "twin-palette — LSB d'index sur une palette PNG jumelle"
+title: "twin-palette"
 category: "Steganography"
 ctf: "NCTF 2026"
 competition: nctf-2026

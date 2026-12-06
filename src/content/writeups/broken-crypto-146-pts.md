@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/Broken — Writeup (Crypto, 146 pts).md
-title: Broken — (Crypto, 146 pts)
+title: "Broken"
 category: Cryptography
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026

@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/FAFA I — Writeup (Misc, 200 pts).md
-title: FAFA I — (Misc, 200 pts)
+title: "FAFA I"
 category: Misc
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026

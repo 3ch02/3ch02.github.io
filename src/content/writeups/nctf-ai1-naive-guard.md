@@ -1,5 +1,5 @@
 ---
-title: "ai1-naive-guard — prompt injection sur un garde LLM"
+title: "ai1-naive-guard"
 category: "AI"
 ctf: "NCTF 2026"
 competition: nctf-2026

@@ -1,5 +1,5 @@
 ---
-title: "heartbeat — canal caché par timing (covert timing channel)"
+title: "heartbeat"
 category: "Misc"
 ctf: "NCTF 2026"
 competition: nctf-2026

@@ -1,5 +1,5 @@
 ---
-title: "canfd-ecu-glitch — UDS SecurityAccess et fault injection (CAN-FD)"
+title: "canfd-ecu-glitch"
 category: "IoT"
 ctf: "NCTF 2026"
 competition: nctf-2026

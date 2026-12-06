@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/Ɖoɖonu — Writeup (Misc, 80 pts).md
-title: Ɖoɖonu — (Misc, 80 pts)
+title: "Ɖoɖonu"
 category: Misc
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026

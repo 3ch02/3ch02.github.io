@@ -1,5 +1,5 @@
 ---
-title: "Pala Studio — ImageTragick, ShellShock et socket Docker (boot2root)"
+title: "Pala Studio"
 category: "Boot2Root"
 difficulty: "Easy"
 ctf: "NCTF 2026"

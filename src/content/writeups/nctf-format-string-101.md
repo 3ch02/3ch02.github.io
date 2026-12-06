@@ -1,5 +1,5 @@
 ---
-title: "format-string-101 — écriture arbitraire via chaîne de format"
+title: "format-string-101"
 category: "Pwn"
 ctf: "NCTF 2026"
 competition: nctf-2026

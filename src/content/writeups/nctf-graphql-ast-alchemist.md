@@ -1,5 +1,5 @@
 ---
-title: "graphql-ast-alchemist — contournement de politique GraphQL et forge HMAC"
+title: "graphql-ast-alchemist"
 category: "Web"
 difficulty: "Hard"
 ctf: "NCTF 2026"

@@ -1,7 +1,7 @@
 ---
 # Imported from Obsidian: pwn.college/web security/🚩CMDi 6 — Command Injection Bypass via Encodage URL.md
 # Draft: platform rules on publishing solutions to be checked
-title: CMDi 6 — Command Injection Bypass via Encodage URL
+title: "CMDi 6"
 category: Web
 ctf: pwn.college
 date: 2026-09-09

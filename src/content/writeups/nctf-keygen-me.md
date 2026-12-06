@@ -1,5 +1,5 @@
 ---
-title: "keygen-me — inversion d'un validateur de licence (base32)"
+title: "keygen-me"
 category: "Reverse Engineering"
 ctf: "NCTF 2026"
 competition: nctf-2026

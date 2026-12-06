@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/Twin_Prime — Writeup (Crypto, 150 pts).md
-title: Twin_Prime — (Crypto, 150 pts)
+title: "Twin_Prime"
 category: Cryptography
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026

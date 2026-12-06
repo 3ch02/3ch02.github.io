@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/Akpete - Docker API Escape.md
-title: Akpete — Docker API Escape
+title: "Akpete"
 category: Web
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026

@@ -1,5 +1,5 @@
 ---
-title: "webview-bridge — pont JS↔Java d'une WebView Android"
+title: "webview-bridge"
 category: "Mobile"
 ctf: "NCTF 2026"
 competition: nctf-2026

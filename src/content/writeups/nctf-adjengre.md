@@ -1,5 +1,5 @@
 ---
-title: "adjengre — séquence de mise en service Modbus (ICS)"
+title: "adjengre"
 category: "ICS"
 ctf: "NCTF 2026"
 competition: nctf-2026

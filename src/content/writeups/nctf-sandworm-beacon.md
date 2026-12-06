@@ -1,5 +1,5 @@
 ---
-title: "sandworm-beacon — reverse d'implant et corrélation DGA"
+title: "sandworm-beacon"
 category: "CTI"
 ctf: "NCTF 2026"
 competition: nctf-2026

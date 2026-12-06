@@ -1,5 +1,5 @@
 ---
-title: "sqlite-wal — récupération via le journal WAL non checkpointé"
+title: "sqlite-wal"
 category: "Forensics"
 ctf: "NCTF 2026"
 competition: nctf-2026

@@ -1,5 +1,5 @@
 ---
-title: "spi-eeprom — décodage d'un bus SPI (lecture EEPROM)"
+title: "spi-eeprom"
 category: "Hardware"
 ctf: "NCTF 2026"
 competition: nctf-2026

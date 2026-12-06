@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/RachkDedicace — Writeup (Crypto, 550 pts).md
-title: RachkDedicace — (Crypto, 550 pts)
+title: "RachkDedicace"
 category: Cryptography
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026

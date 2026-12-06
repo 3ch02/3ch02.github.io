@@ -1,6 +1,6 @@
 ---
 # Imported from Obsidian: CTF/ESIG Tech Arena CTF/Miagble vidé — Writeup (Web, 100 pts).md
-title: Miagble vidé — (Web, 100 pts)
+title: "Miagble vidé"
 category: Web
 ctf: ESIG Tech Arena 2026
 competition: esig-tech-arena-2026
