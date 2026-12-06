@@ -28,7 +28,7 @@ const ranked = stages.filter((s) => s.status === 'completed' && s.rank);
 const allFirst = ranked.length > 0 && ranked.every((s) => s.rank === 1);
 const shortName = name.split(' — ')[0];
 const facts = [
-  { label: t.ctf.team, value: team },
+  team ? { label: t.ctf.team, value: team } : { label: t.ctf.team, value: t.ctf.individual },
   handle && { label: t.ctf.player, value: handle },
   location && { label: t.ctf.location, value: location },
   { label: t.ctf.year, value: String(year) },

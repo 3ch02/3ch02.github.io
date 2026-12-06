@@ -81,7 +81,7 @@ const { Content } = await render(await bodyOf(entry, locale));
       {
         competition && (
           <p class="mt-1 font-mono text-sm text-muted">
-            {t.ctf.team} <span class="text-fg">{competition.data.team}</span>
+            {t.ctf.team} <span class="text-fg">{competition.data.team ?? t.ctf.individual}</span>
             {competition.data.handle && <> · {t.ctf.player} <span class="text-fg">{competition.data.handle}</span></>}
           </p>
         )

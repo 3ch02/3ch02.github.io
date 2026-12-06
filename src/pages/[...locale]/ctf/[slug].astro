@@ -19,9 +19,10 @@ const related = writeupsFor(entry, await getWriteups());
 const { stage, pending } = currentResult(entry);
 const { Content } = await render(await bodyOf(entry, locale));
 
+const participation = team ? t.ctf.withTeam(team) : t.ctf.asIndividual;
 const description = stage?.rank
-  ? `${t.ctf.place(stage.rank)}${entry.data.stages.length > 1 ? ` (${stage.name.toLowerCase()})` : ''} ${t.ctf.withTeam(team)}.${pending.length ? ` ${pending.map((p) => `${p.name}: ${t.status[p.status].toLowerCase()}`).join(', ')}.` : ''}`
-  : t.ctf.teamOnly(team);
+  ? `${t.ctf.place(stage.rank)}${entry.data.stages.length > 1 ? ` (${stage.name.toLowerCase()})` : ''} ${participation}.${pending.length ? ` ${pending.map((p) => `${p.name}: ${t.status[p.status].toLowerCase()}`).join(', ')}.` : ''}`
+  : team ? t.ctf.teamOnly(team) : t.ctf.individualEvent;
 ---
 
 <ArticleLayout

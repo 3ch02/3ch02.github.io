@@ -18,7 +18,7 @@ const facts = [
   { icon: 'terminal', label: t.about.facts.handle, value: handles.join(' · ') },
   { icon: 'graduation', label: t.about.facts.education, value: t.about.education(SITE.level, SITE.school) },
   { icon: 'map', label: t.about.facts.location, value: SITE.location },
-  { icon: 'flag', label: t.about.facts.teams, value: [...new Set(competitions.map((c) => c.data.team))].join(' · ') },
+  { icon: 'flag', label: t.about.facts.teams, value: [...new Set(competitions.map((c) => c.data.team).filter(Boolean))].join(' · ') },
 ] as const;
 ---
 

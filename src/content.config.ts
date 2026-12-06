@@ -120,7 +120,8 @@ const ctf = defineCollection({
       date: z.coerce.date().optional(),
       /** Handle used during this competition (omit if unsure) */
       handle: z.string().optional(),
-      team: z.string(),
+      /** The team represented. Omit for an individual (solo) competition. */
+      team: z.string().optional(),
       role: z.string().optional(),
       format: z.string().optional(),
       organizer: z.string().optional(),
